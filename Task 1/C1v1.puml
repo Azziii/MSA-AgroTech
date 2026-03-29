@@ -1,0 +1,30 @@
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+
+Person(operator, "Оператор фермы", "Следит за состоянием животных")
+Person(admin, "Администратор", "Управляет системой")
+
+System_Boundary(system, "Платформа мониторинга скота") {
+
+    System(edge_agent, "Edge-агент (ферма)", "Локальная обработка видео, управление устройствами, уведомления")
+
+    System(cloud_platform, "Центральная платформа", "Агрегация данных, аналитика, API, хранение")
+
+}
+
+System_Ext(camera, "Камеры", "Видео поток")
+System_Ext(feeders, "Кормушки/поилки", "IoT устройства")
+System_Ext(sensors, "Датчики воды", "IoT устройства")
+System_Ext(existing_it, "Существующие системы компании", "ERP, аналитика")
+
+Rel(operator, edge_agent, "Получает уведомления")
+Rel(admin, cloud_platform, "Управляет системой")
+
+Rel(camera, edge_agent, "Видео поток")
+Rel(feeders, edge_agent, "Управление")
+Rel(sensors, edge_agent, "Данные")
+
+Rel(edge_agent, cloud_platform, "Синхронизация (до 10 мин задержка)")
+Rel(cloud_platform, existing_it, "Передача метрик и данных")
+
+@enduml

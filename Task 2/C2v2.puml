@@ -1,0 +1,44 @@
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+
+Person(operator, "Оператор фермы")
+Person(admin, "Администратор")
+
+System_Boundary(edge, "Edge-агент") {
+
+    Container(edge_gateway, "Edge Gateway", "Передача данных")
+    Container(local_buffer, "Local Buffer", "Буферизация")
+
+}
+
+System_Boundary(cloud, "Центральная платформа") {
+
+    Container(api_gateway, "API Gateway", "Точка входа")
+    Container(video_ai, "Video Processing", "Видеоаналитика")
+    Container(animal_service, "Animal Monitoring", "Анализ поведения")
+    Container(alert_service, "Alert Service", "Уведомления")
+    Container(feeding_service, "Feeding Service", "Управление")
+    Container(iot_service, "IoT Service", "Интеграция")
+    Container(event_stream, "Event Streaming", "Kafka")
+    Container(metrics_service, "Metrics Service", "Аналитика")
+    Container(auth_service, "Auth Service", "Доступ")
+    Container(storage, "Cloud Storage", "Хранилище")
+
+}
+
+Rel(operator, api_gateway, "UI/API")
+Rel(admin, api_gateway, "Администрирование")
+
+Rel(edge_gateway, video_ai, "Видео поток")
+Rel(local_buffer, edge_gateway, "Буфер")
+
+Rel(video_ai, animal_service, "События")
+Rel(animal_service, event_stream, "Публикация")
+Rel(event_stream, alert_service, "События")
+
+Rel(feeding_service, iot_service, "Команды")
+
+Rel(event_stream, metrics_service, "Данные")
+Rel(metrics_service, storage, "Сохранение")
+
+@enduml

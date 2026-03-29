@@ -1,0 +1,35 @@
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
+
+Container(edge, "Edge-агент")
+
+Component(video_ingestion, "Video Ingestion", "Приём видеопотока")
+Component(video_inference, "Video Inference", "ML анализ")
+Component(event_processor, "Event Processor", "Обработка событий")
+Component(animal_detector, "Animal Detector", "Детекция животных")
+Component(anomaly_detector, "Anomaly Detector", "Аномалии")
+
+Component(alert_manager, "Alert Manager", "Уведомления")
+Component(feeding_controller, "Feeding Controller", "Управление кормлением")
+
+Component(iot_adapter, "IoT Adapter", "Интеграция с устройствами")
+Component(sync_manager, "Sync Manager", "Синхронизация")
+
+Component(local_db, "Local Storage", "Хранилище")
+
+Rel(video_ingestion, video_inference, "Frames")
+Rel(video_inference, animal_detector, "Data")
+Rel(animal_detector, anomaly_detector, "Features")
+
+Rel(anomaly_detector, event_processor, "Events")
+Rel(event_processor, alert_manager, "Alerts")
+
+Rel(event_processor, feeding_controller, "Commands")
+
+Rel(feeding_controller, iot_adapter, "IoT commands")
+Rel(iot_adapter, event_processor, "Telemetry")
+
+Rel(event_processor, local_db, "Store")
+Rel(local_db, sync_manager, "Read")
+
+@enduml

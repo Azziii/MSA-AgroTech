@@ -1,0 +1,51 @@
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+
+Person(operator, "Оператор фермы")
+Person(admin, "Администратор")
+
+System_Boundary(edge, "Edge-агент (ферма)") {
+
+    Container(video_ai, "Video Processing", "Видеоаналитика")
+    Container(animal_service, "Animal Monitoring", "Анализ поведения")
+    Container(alert_service, "Alert Service", "Уведомления")
+    Container(feeding_service, "Feeding Service", "Управление кормлением")
+    Container(iot_gateway, "IoT Gateway", "Работа с устройствами")
+    Container(broker, "Message Broker", "RabbitMQ")
+    Container(edge_storage, "Edge Storage", "Локальное хранилище")
+    Container(sync_service, "Sync Service", "Синхронизация")
+
+}
+
+System_Boundary(cloud, "Центральная платформа") {
+
+    Container(api_gateway, "API Gateway", "Точка входа")
+    Container(metrics_service, "Metrics Service", "Аналитика")
+    Container(farm_service, "Farm Management", "Управление")
+    Container(auth_service, "Auth Service", "Доступ")
+    Container(cloud_storage, "Cloud Storage", "Хранилище")
+
+}
+
+Rel(operator, alert_service, "Получает уведомления")
+
+Rel(video_ai, animal_service, "События")
+Rel(animal_service, broker, "Публикация")
+Rel(broker, alert_service, "События")
+
+Rel(feeding_service, iot_gateway, "Команды")
+Rel(iot_gateway, broker, "События устройств")
+
+Rel(broker, edge_storage, "Запись")
+Rel(edge_storage, sync_service, "Чтение")
+
+Rel(sync_service, api_gateway, "Синхронизация (batch/async)")
+
+Rel(api_gateway, metrics_service, "Данные")
+Rel(api_gateway, farm_service, "CRUD")
+
+Rel(metrics_service, cloud_storage, "Сохранение")
+
+Rel(admin, api_gateway, "Управление")
+
+@enduml

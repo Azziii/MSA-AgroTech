@@ -1,0 +1,30 @@
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
+
+Container(cloud, "Центральная платформа")
+
+Component(video_ingestion, "Video Ingestion", "Приём потоков")
+Component(stream_processor, "Stream Processor", "Обработка видео")
+
+Component(animal_service, "Animal Monitoring")
+Component(alert_service, "Alert Service")
+
+Component(feeding_service, "Feeding Service")
+Component(iot_service, "IoT Service")
+
+Component(event_bus, "Event Bus")
+Component(storage, "Storage")
+
+Rel(video_ingestion, stream_processor, "Stream")
+
+Rel(stream_processor, animal_service, "Events")
+Rel(animal_service, alert_service, "Alerts")
+
+Rel(animal_service, event_bus, "Publish")
+Rel(event_bus, feeding_service, "Consume")
+
+Rel(feeding_service, iot_service, "Commands")
+
+Rel(animal_service, storage, "Write")
+
+@enduml

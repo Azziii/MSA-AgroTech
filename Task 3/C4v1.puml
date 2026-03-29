@@ -1,0 +1,84 @@
+@startuml
+title Edge Agent - Animal Monitoring Code Diagram
+
+top to bottom direction
+
+class VideoFrame {
+  +timestamp
+  +imageData
+}
+
+class DetectionResult {
+  +objects
+  +confidence
+}
+
+class Animal {
+  +id
+  +position
+  +state
+}
+
+class BehaviorEvent {
+  +type
+  +severity
+  +timestamp
+}
+
+class VideoProcessor {
+  +processFrame()
+}
+
+class AnimalDetector {
+  +detectAnimals()
+}
+
+class BehaviorAnalyzer {
+  +analyzeBehavior()
+}
+
+class EventProcessor {
+  +processEvent()
+}
+
+class AlertManager {
+  +sendAlert()
+}
+
+class FeedingController {
+  +executeCommand()
+}
+
+class IoTAdapter {
+  +publish()
+  +subscribe()
+}
+
+class LocalStorage {
+  +save()
+  +load()
+}
+
+class SyncService {
+  +sync()
+}
+
+VideoFrame --> VideoProcessor : input
+VideoProcessor --> AnimalDetector : frames
+
+AnimalDetector --> BehaviorAnalyzer : detections
+DetectionResult --> Animal : maps to
+
+BehaviorAnalyzer --> EventProcessor : behavior data
+Animal --> BehaviorAnalyzer : observed
+
+EventProcessor --> BehaviorEvent : creates
+EventProcessor --> AlertManager : triggers alert
+EventProcessor --> FeedingController : triggers command
+
+BehaviorEvent --> LocalStorage : stored
+LocalStorage --> SyncService : read for sync
+
+FeedingController --> IoTAdapter : sends command
+
+@enduml

@@ -1,0 +1,71 @@
+@startuml
+title Cloud Platform - Streaming Processing Code Diagram
+
+top to bottom direction
+
+class VideoStream {
+  +sourceId
+}
+
+class Frame {
+  +timestamp
+}
+
+class Detection {
+  +objects
+}
+
+class Event {
+  +type
+  +severity
+}
+
+class StreamConsumer {
+  +consume()
+}
+
+class FrameDecoder {
+  +decode()
+}
+
+class Detector {
+  +detect()
+}
+
+class EventProcessor {
+  +process()
+}
+
+class AlertService {
+  +sendAlert()
+}
+
+class FeedingService {
+  +sendCommand()
+}
+
+class EventBus {
+  +publish()
+  +subscribe()
+}
+
+class Storage {
+  +save()
+}
+
+StreamConsumer --> FrameDecoder : consumes stream
+FrameDecoder --> Detector : frames
+
+VideoStream --> Frame : split into
+Frame --> Detection : processed into
+
+Detector --> EventProcessor : detections
+EventProcessor --> Event : creates
+
+EventProcessor --> EventBus : publish
+EventBus --> AlertService : delivers event
+EventBus --> FeedingService : delivers command
+
+Event --> Storage : persisted
+
+@enduml
